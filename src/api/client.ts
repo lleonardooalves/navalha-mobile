@@ -88,3 +88,11 @@ const autenticacao: Middleware = {
 };
 
 api.use(autenticacao);
+
+export function mensagemDeErro(erro: Error) {
+  if (erro instanceof ErroApi) {
+    return erro.message;
+  }
+
+  return 'Não foi possível falar com o servidor';
+}
