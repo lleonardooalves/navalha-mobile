@@ -11,8 +11,11 @@ import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { restaurar } from '@/auth/sessao';
 import { useSessao } from '@/auth/store';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 SplashScreen.preventAutoHideAsync();
+
+const queryClient = new QueryClient();
 
 const navigationTheme = {
   ...DarkTheme,
@@ -53,15 +56,27 @@ export default function RootLayout() {
     return null;
   }
 
+  const logado = status === 'logado';
+
   return (
-    <ThemeProvider value={navigationTheme}>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.background },
-        }}
-      />
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider value={navigationTheme}>
+        <StatusBar style="light" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.background },
+          }}
+        >
+          <Stack.Protected guard={logado}>
+            <Stack.Screen name="index" />
+          </Stack.Protected>
+          <Stack.Protected guard={!logado}>
+            <Stack.Screen name="entrar" />
+            <Stack.Screen name="cadastro" />
+          </Stack.Protected>
+        </Stack>
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }
