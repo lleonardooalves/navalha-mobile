@@ -15,8 +15,8 @@ export const colors = {
 
 // os nomes são as chaves carregadas pelo useFonts no _layout
 export const fonts = {
-  title: 'BricolageGrotesque_700Bold',
-  titleSemiBold: 'BricolageGrotesque_600SemiBold',
+  title: 'BricolageGrotesque_800ExtraBold',
+  titleSemiBold: 'BricolageGrotesque_700Bold',
   regular: 'Manrope_400Regular',
   medium: 'Manrope_500Medium',
   semiBold: 'Manrope_600SemiBold',

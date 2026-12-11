@@ -1,7 +1,7 @@
 import { colors } from '@/theme';
 import { DarkTheme, SplashScreen, Stack, ThemeProvider } from 'expo-router';
 import { useFonts } from 'expo-font';
-import { BricolageGrotesque_600SemiBold } from '@expo-google-fonts/bricolage-grotesque/600SemiBold';
+import { BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque/800ExtraBold';
 import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
 import { Manrope_400Regular } from '@expo-google-fonts/manrope/400Regular';
 import { Manrope_500Medium } from '@expo-google-fonts/manrope/500Medium';
@@ -31,7 +31,7 @@ const navigationTheme = {
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    BricolageGrotesque_600SemiBold,
+    BricolageGrotesque_800ExtraBold,
     BricolageGrotesque_700Bold,
     Manrope_400Regular,
     Manrope_500Medium,
@@ -40,6 +40,7 @@ export default function RootLayout() {
   });
 
   const status = useSessao((s) => s.status);
+  const papel = useSessao((s) => s.usuario?.papel);
   const pronto = (fontsLoaded || !!fontError) && status !== 'carregando';
 
   useEffect(() => {
@@ -57,6 +58,8 @@ export default function RootLayout() {
   }
 
   const logado = status === 'logado';
+  const cliente = logado && papel === 'cliente';
+  const equipe = logado && papel !== 'cliente';
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -68,8 +71,11 @@ export default function RootLayout() {
             contentStyle: { backgroundColor: colors.background },
           }}
         >
-          <Stack.Protected guard={logado}>
-            <Stack.Screen name="index" />
+          <Stack.Protected guard={cliente}>
+            <Stack.Screen name="(cliente)" />
+          </Stack.Protected>
+          <Stack.Protected guard={equipe}>
+            <Stack.Screen name="(equipe)/dia" />
           </Stack.Protected>
           <Stack.Protected guard={!logado}>
             <Stack.Screen name="entrar" />
